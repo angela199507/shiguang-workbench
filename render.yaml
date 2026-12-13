@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: shiguang-workbench
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_PATH
+        value: /data/shiguang.db
+      - key: NEXT_TELEMETRY_DISABLED
+        value: 1
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+    disk:
+      name: shiguang-data
+      mountPath: /data
+      sizeGB: 1

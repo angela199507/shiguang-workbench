@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="星星人 memo">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFDE86"/><stop offset="0.55" stop-color="#F7C85C"/><stop offset="1" stop-color="#EEB443"/>
+    </linearGradient>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#B98A2E" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  
+  <path d="M31 70 q-8 9 -2 16 M89 70 q8 9 2 16" stroke="#E3AC43" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M60.00 20.00 L70.87 43.03 L96.14 46.26 L77.59 63.72 L82.34 88.74 L60.00 76.50 L37.66 88.74 L42.41 63.72 L23.86 46.26 L49.13 43.03 Z" fill="url(#body)" stroke="url(#body)" stroke-width="11" stroke-linejoin="round" filter="url(#drop)"/>
+  <ellipse cx="45" cy="37" rx="10" ry="5" fill="#FFF6D8" opacity="0.55" transform="rotate(-24 45 37)"/>
+  <ellipse cx="49.5" cy="55" rx="2.6" ry="3.4" fill="#5A4B36"/><ellipse cx="70.5" cy="55" rx="2.6" ry="3.4" fill="#5A4B36"/><path d="M44 47 l9 3 M76 47 l-9 3" stroke="#5A4B36" stroke-width="2" stroke-linecap="round"/><ellipse cx="40" cy="63" rx="5.4" ry="3" fill="#F0A9A2" opacity="0.5"/><ellipse cx="80" cy="63" rx="5.4" ry="3" fill="#F0A9A2" opacity="0.5"/><path d="M53 66 q7 7 14 0" stroke="#5A4B36" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-9 78 88)"><rect x="58" y="72" width="38" height="30" rx="5" fill="#FFFDF7" stroke="#EEE4D2" stroke-width="2"/><path d="M64 80 h24 M64 87 h18 M64 94 h21" stroke="#D9CBB2" stroke-width="2" stroke-linecap="round"/></g>
+            <g transform="rotate(34 46 78)"><rect x="43" y="61" width="6" height="25" rx="3" fill="#F0C15C"/><path d="M43 86 l3 6 3 -6 z" fill="#6B5B45"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="星星人 happy">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFDE86"/><stop offset="0.55" stop-color="#F7C85C"/><stop offset="1" stop-color="#EEB443"/>
+    </linearGradient>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#B98A2E" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  
+  <path d="M26 64 q-15 3 -19 -9 M94 64 q15 3 19 -9" stroke="#E3AC43" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+           <path d="M47 91 l-4 12 M73 91 l4 12" stroke="#E3AC43" stroke-width="7" fill="none" stroke-linecap="round"/>
+           <ellipse cx="60" cy="107" rx="30" ry="5" fill="#B98A2E" opacity="0.12"/>
+  <path d="M60.00 20.00 L70.87 43.03 L96.14 46.26 L77.59 63.72 L82.34 88.74 L60.00 76.50 L37.66 88.74 L42.41 63.72 L23.86 46.26 L49.13 43.03 Z" fill="url(#body)" stroke="url(#body)" stroke-width="11" stroke-linejoin="round" filter="url(#drop)"/>
+  <ellipse cx="45" cy="37" rx="10" ry="5" fill="#FFF6D8" opacity="0.55" transform="rotate(-24 45 37)"/>
+  <path d="M45 57 q4.5 -5 9 0 M66 57 q4.5 -5 9 0" stroke="#5A4B36" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="63" rx="5.4" ry="3" fill="#F0A9A2" opacity="0.5"/><ellipse cx="80" cy="63" rx="5.4" ry="3" fill="#F0A9A2" opacity="0.5"/><path d="M51 65 q9 12 18 0 z" fill="#5A4B36"/><path d="M55 69 q5 3 10 0 z" fill="#F1A6A2"/>
+  <g fill="#F5C85B">
+              <path d="M14 24 l3 6.5 6.5 3 -6.5 3 -3 6.5 -3 -6.5 -6.5 -3 6.5 -3 z"/>
+              <path d="M106 20 l2.4 5.2 5.2 2.4 -5.2 2.4 -2.4 5.2 -2.4 -5.2 -5.2 -2.4 5.2 -2.4 z"/>
+              <circle cx="24" cy="52" r="2.6"/><circle cx="99" cy="44" r="2.2"/>
+            </g>
+</svg>
