@@ -161,6 +161,13 @@ export function joinSpace(input: JoinSpaceInput): Session | null {
   return getSession(tx());
 }
 
+export function renameUser(userId: number, nickname: string): User | null {
+  const name = nickname.trim();
+  if (!name) return null;
+  getDb().prepare('UPDATE users SET nickname = ? WHERE id = ?').run(name, userId);
+  return getUser(userId) ?? null;
+}
+
 export function regenerateInvite(spaceId: number): string {
   const code = makeInviteCode();
   getDb().prepare('UPDATE spaces SET invite_code = ? WHERE id = ?').run(code, spaceId);

@@ -18,6 +18,7 @@ import RemindersView from './RemindersView';
 import ReminderEngine from './ReminderEngine';
 import InstallShareView from './InstallShareView';
 import WeChatGuide from './WeChatGuide';
+import InvitePrompt from './InvitePrompt';
 
 function Loading() {
   return (
@@ -89,6 +90,7 @@ function Shell() {
       <SharePanel open={share} onClose={() => setShare(false)} />
       <ReminderEngine />
       <WeChatGuide />
+      <InvitePrompt />
 
       {!online && (
         <div className="fixed inset-x-0 top-0 z-[70] bg-[#FFF1B9] px-4 py-1.5 text-center text-[12px] text-[#8B6A1E]">

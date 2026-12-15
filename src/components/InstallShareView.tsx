@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import StarIcon from './StarIcon';
+import { Modal } from './ui';
 import { useData } from './DataProvider';
 
 function copy(text: string, done: () => void) {
@@ -80,8 +81,11 @@ const STEPS: Record<Platform, { name: string; icon: string; steps: string[] }> =
 };
 
 export default function InstallShareView({ onClose }: { onClose?: () => void }) {
-  const { boot, toast } = useData();
+  const { boot, toast, rename } = useData();
   const [qr, setQr] = useState('');
+  const [renameOpen, setRenameOpen] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [renaming, setRenaming] = useState(false);
   const [platform, setPlatform] = useState<Platform>('desktop');
   const [standalone, setStandalone] = useState(false);
   const [origin, setOrigin] = useState('');
@@ -204,7 +208,16 @@ export default function InstallShareView({ onClose }: { onClose?: () => void }) 
                   <div key={m.id} className="flex items-center gap-2 rounded-[14px] border border-line bg-[#FFFEF9] px-3 py-2 text-[13px]">
                     <span className="h-6 w-6 rounded-full" style={{ background: m.avatarColor }} />
                     <span>{m.nickname}</span>
-                    <span className="ml-auto text-[11px] text-muted">{m.id === me.id ? '我' : '另一半'}</span>
+                    {m.id === me.id ? (
+                      <button
+                        onClick={() => { setNewName(m.nickname); setRenameOpen(true); }}
+                        className="ml-auto text-[11px] text-[#9A7828] underline-offset-4 hover:underline"
+                      >
+                        修改昵称
+                      </button>
+                    ) : (
+                      <span className="ml-auto text-[11px] text-muted">另一半</span>
+                    )}
                   </div>
                 ))}
                 {!partner && (
@@ -276,6 +289,41 @@ export default function InstallShareView({ onClose }: { onClose?: () => void }) 
           <p>✓ 手机已经添加到主屏幕的图标不用删，PWA 会在下次打开时自动更新到新版本。</p>
         </div>
       </section>
+
+      <Modal
+        open={renameOpen}
+        onClose={() => setRenameOpen(false)}
+        title="改个昵称"
+        subtitle="改完两边看到的记录归属都会更新。"
+        footer={
+          <>
+            <button className="btn-ghost" onClick={() => setRenameOpen(false)}>取消</button>
+            <button
+              className="btn-primary min-w-[120px]"
+              disabled={renaming}
+              onClick={async () => {
+                if (renaming) return;
+                setRenaming(true);
+                const ok = await rename(newName);
+                setRenaming(false);
+                if (ok) setRenameOpen(false);
+              }}
+            >
+              {renaming ? '正在保存…' : '保存修改'}
+            </button>
+          </>
+        }
+      >
+        <label className="label">你的昵称</label>
+        <input
+          className="input"
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          maxLength={12}
+          placeholder="比如：小满"
+        />
+        <p className="mt-2 text-[11px] text-muted">最多 12 个字，TA 那边会同步显示。</p>
+      </Modal>
     </div>
   );
 }

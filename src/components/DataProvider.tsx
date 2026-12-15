@@ -45,6 +45,7 @@ interface Ctx {
   enterDemo: () => Promise<void>;
   startSpace: (nickname: string, spaceName: string) => Promise<boolean>;
   joinSpace: (code: string, nickname: string) => Promise<boolean>;
+  rename: (nickname: string) => Promise<boolean>;
   logout: () => Promise<void>;
 }
 
@@ -301,6 +302,21 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     [toast]
   );
 
+  const rename = useCallback(
+    async (nickname: string) => {
+      try {
+        await api('/api/user', { method: 'PATCH', body: JSON.stringify({ nickname }) });
+        await refresh();
+        toast('新昵称已经记下啦');
+        return true;
+      } catch (e: any) {
+        toast(e.message, 'err');
+        return false;
+      }
+    },
+    [refresh, toast]
+  );
+
   const logout = useCallback(async () => {
     await api('/api/session', { method: 'DELETE' }).catch(() => null);
     setBoot(null);
@@ -332,13 +348,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       enterDemo,
       startSpace,
       joinSpace,
+      rename,
       logout,
     }),
     [
       boot, loading, error, module, setModule, addSignal, requestAdd, view, setView, toasts, toast, dismissToast,
       refresh, createRecord, updateRecord, removeRecord, toggleStatus,
       addCheckinItem, editCheckinItem, removeCheckinItem, sendHug,
-      enterDemo, startSpace, joinSpace, logout,
+      enterDemo, startSpace, joinSpace, rename, logout,
     ]
   );
 
