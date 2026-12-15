@@ -35,7 +35,12 @@ COPY --from=builder /app/tsconfig.json ./tsconfig.json
 COPY --from=builder /app/next-env.d.ts ./next-env.d.ts
 
 RUN mkdir -p /app/data && chown -R node:node /app
-USER node
 EXPOSE 3000
 
-CMD ["npm", "run", "start"]
+# 平台挂载的持久卷属主可能是 root，需要必须以 root 启动来修复权限、初始化数据库，
+# 再降权到 node 用户运行应用。用gosu 避免 shell exec 带来的信号转发问题。
+RUN apt-get update && apt-get install -y --no-install-recommends gosu \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /app/scripts ./scripts
+
+CMD ["sh", "-c", "mkdir -p /app/data && chown -R node:node /app/data && node scripts/init-db.mjs && exec gosu node npm run start"]
