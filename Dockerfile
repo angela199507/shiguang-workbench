@@ -43,4 +43,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends gosu \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/scripts ./scripts
 
-CMD ["sh", "-c", "mkdir -p /app/data && chown -R node:node /app/data && node scripts/init-db.mjs && exec gosu node npm run start"]
+CMD ["sh", "-c", "mkdir -p /app/data && chown -R node:node /app/data && exec gosu node sh -c 'node scripts/init-db.mjs && npm run start'"]
