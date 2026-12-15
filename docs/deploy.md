@@ -14,7 +14,9 @@ Dockerfile 已配置好：容器内数据库路径为 `/app/data/shiguang.db`，
 
 ## 方案 A：Railway（最省事，推荐）
 
-1. 打开 <https://railway.com> → 登录 → **New Project** → **Deploy from GitHub repo** → 选择仓库。
+1. 打开 <https://railway.app>（或 <https://my.railway.app>）→ 登录 → **New Project** → **Deploy from GitHub repo** → 选择仓库。
+
+   > 如果 `https://railway.com` 显示 `ERR_CONNECTION_RESET`，这是当前网络对该根域名的限制，不是你的操作问题。换用 `railway.app` 或 `my.railway.app` 即可，它们是同一个服务；也可以用 <https://railway.com/new> 直接进入新建项目页。
 2. Railway 会读取仓库里的 `railway.json`，自动用 `Dockerfile` 构建。等构建完成。
 3. 添加持久化卷（关键，否则重启后数据没了）：
    - 进入项目 → 服务 → **Settings** → **Volumes** → **Add Volume**
