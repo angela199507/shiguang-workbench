@@ -17,6 +17,7 @@ import CheckinView from './modules/CheckinView';
 import RemindersView from './RemindersView';
 import ReminderEngine from './ReminderEngine';
 import InstallShareView from './InstallShareView';
+import WeChatGuide from './WeChatGuide';
 
 function Loading() {
   return (
@@ -55,8 +56,8 @@ function Shell() {
     };
   }, []);
 
-  if (loading) return <Loading />;
-  if (!boot) return <><Onboarding /><SharePanel open={share} onClose={() => setShare(false)} /></>;
+  if (loading) return <><Loading /><WeChatGuide /></>;
+  if (!boot) return <><Onboarding /><SharePanel open={share} onClose={() => setShare(false)} /><WeChatGuide /></>;
 
   const views = {
     home: <HomeView />,
@@ -87,6 +88,7 @@ function Shell() {
       />
       <SharePanel open={share} onClose={() => setShare(false)} />
       <ReminderEngine />
+      <WeChatGuide />
 
       {!online && (
         <div className="fixed inset-x-0 top-0 z-[70] bg-[#FFF1B9] px-4 py-1.5 text-center text-[12px] text-[#8B6A1E]">

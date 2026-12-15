@@ -216,6 +216,26 @@ export default function InstallShareView({ onClose }: { onClose?: () => void }) 
         </div>
       </section>
 
+      <section className="card-big mb-5 border border-[#D8E8D5] bg-[#F7FBF5] p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <StarIcon action="hug" size={38} className="shrink-0" />
+          <div className="min-w-0">
+            <h2 className="title-serif text-[16px] font-semibold">发给微信里的 TA</h2>
+            <p className="mt-1 text-[12px] leading-relaxed text-[#6A5F52]">
+              直接把上面的邀请链接发到微信聊天就行，会显示「拾光工作台」和你们的合照封面。
+              但**微信内置浏览器不能把网页装到桌面**——TA 收到后点右上角 <span className="font-semibold">···</span> →
+              <span className="font-semibold">「在浏览器中打开」</span>，iPhone 用 Safari、安卓用 Chrome，再添加到主屏幕。
+            </p>
+            <button
+              className="btn-ghost mt-3 min-h-[40px] text-[12px]"
+              onClick={() => copy(inviteLink, () => toast('邀请链接已复制，去微信粘贴给 TA 吧'))}
+            >
+              复制邀请链接
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section className="card mb-5 p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="title-serif text-[16px] font-semibold">怎么装到手机上</h2>

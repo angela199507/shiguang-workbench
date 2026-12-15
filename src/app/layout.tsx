@@ -18,9 +18,24 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: '拾光工作台 · 把生活一点点收好',
+    description: '两个人一起写的电子手账：待办、账目、运动、身体、心情、碎碎念，都收在同一个空间里。',
+    images: [
+      {
+        url: '/icons/share-cover.png',
+        width: 1200,
+        height: 630,
+        alt: '拾光工作台 · 把生活一点点收好',
+      },
+    ],
+    type: 'website',
+    siteName: '拾光工作台',
+    locale: 'zh_CN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '拾光工作台 · 把生活一点点收好',
     description: '两个人一起写的电子手账。',
     images: ['/icons/share-cover.png'],
-    type: 'website',
   },
 };
 
@@ -40,6 +55,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="format-detection" content="telephone=no" />
+        <meta name="description" content="两个人一起写的电子手账：待办、账目、运动、身体、心情、碎碎念，都收在同一个空间里。" />
+        <meta property="og:title" content="拾光工作台 · 把生活一点点收好" />
+        <meta property="og:description" content="两个人一起写的电子手账。" />
+        <meta property="og:image" content="/icons/share-cover.png" />
+        <meta itemProp="name" content="拾光工作台 · 把生活一点点收好" />
+        <meta itemProp="description" content="两个人一起写的电子手账。" />
+        <meta itemProp="image" content="/icons/share-cover.png" />
       </head>
       <body>{children}</body>
     </html>
